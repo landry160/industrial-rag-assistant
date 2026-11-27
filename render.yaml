@@ -1,0 +1,57 @@
+# Render Blueprint — one-click deployment of the Industrial RAG Assistant.
+#
+# Creates: 1 managed PostgreSQL 16 database (pgvector is supported by Render
+# Postgres and enabled by the API itself at startup), 1 Docker web service for
+# the API, 1 Docker web service for the Next.js front end.
+#
+# The service names below fix the public URLs in advance:
+#   Web: https://industrial-rag-web.onrender.com
+#   API: https://industrial-rag-api.onrender.com
+# If either name is already taken, rename the service in the Render dashboard
+# and update the other service's URL variable to match.
+#
+# Free-tier notes (November 2026): web services spin down after ~15 minutes of
+# inactivity (first request then takes a minute or more while the embedding
+# model loads), and free PostgreSQL instances expire after 30 days. The sample
+# corpus is re-seeded at every API startup, so an expired database can simply
+# be recreated and re-attached.
+
+databases:
+  - name: industrial-rag-db
+    databaseName: industrial_rag
+    user: rag
+    plan: free
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: industrial-rag-api
+    runtime: docker
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: ./api
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: industrial-rag-db
+          property: connectionString
+      - key: SEED_SAMPLE
+        value: "true"
+      - key: LLM_PROVIDER
+        value: auto
+      - key: ALLOWED_ORIGINS
+        value: https://industrial-rag-web.onrender.com
+      - key: ADMIN_TOKEN
+        generateValue: true
+
+  - type: web
+    name: industrial-rag-web
+    runtime: docker
+    dockerfilePath: ./web/Dockerfile
+    dockerContext: ./web
+    plan: free
+    envVars:
+      # Read by the web Dockerfile as a build argument.
+      - key: NEXT_PUBLIC_API_URL
+        value: https://industrial-rag-api.onrender.com

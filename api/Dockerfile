@@ -22,4 +22,5 @@ RUN useradd --create-home --uid 10001 rag && chown -R rag /opt/hf
 USER rag
 
 EXPOSE 8000
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# PORT is set by PaaS hosts (Render, etc.); 8000 keeps docker compose unchanged.
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
