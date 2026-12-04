@@ -7,3 +7,6 @@ sentence-transformers>=3.0
 google-genai>=1.0.0
 anthropic>=0.40
 pypdf>=5.0
+# FastAPI 0.165 calls opentelemetry's get_logger() with the pre-1.46 signature (every request raised TypeError);
+# lift this cap once FastAPI follows.
+opentelemetry-api<1.46
