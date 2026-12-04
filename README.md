@@ -1,3 +1,5 @@
+<img src="logo/industrial-rag-assistant.svg" width="112" alt="Industrial RAG Assistant logo">
+
 # Industrial RAG Assistant
 
 A full-stack AI application that answers technical questions from industrial documentation (equipment manuals, maintenance procedures, datasheets) using retrieval-augmented generation, with every answer tied to its source passages.
