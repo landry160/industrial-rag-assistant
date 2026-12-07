@@ -150,9 +150,9 @@ body {
     background: var(--gradient-accent);
     box-shadow: var(--shadow-accent);
   }
-  .tile-success {
-    background: linear-gradient(135deg, #0fa56b 0%, #0b7a50 100%);
-    box-shadow: 0 15px 35px rgba(24, 196, 128, 0.3);
+  .tile-sage {
+    background: linear-gradient(135deg, #6b7b3f 0%, #4e5e2a 100%);
+    box-shadow: 0 15px 35px rgba(78, 94, 42, 0.3);
   }
   .tile-warning {
     background: linear-gradient(135deg, #ff8a00 0%, #e8590c 100%);

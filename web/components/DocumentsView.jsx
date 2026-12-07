@@ -13,7 +13,7 @@ const ENGINE = {
   extractive: "Extraits",
 };
 
-const TILE_BY_TYPE = { pdf: "tile-accent", txt: "tile-primary", md: "tile-success" };
+const TILE_BY_TYPE = { pdf: "tile-accent", txt: "tile-primary", md: "tile-sage" };
 
 const extensionOf = (name) => name.split(".").pop().toLowerCase();
 
@@ -104,7 +104,7 @@ export default function DocumentsView({ settings, documents, loadError, refresh 
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3">
             <Stat label="Documents" value={documents?.length} icon={FileText} tone="tile-primary" />
             <Stat label="Passages indexés" value={documents ? totalChunks : undefined} icon={Layers} tone="tile-accent" />
-            <Stat label="Moteur de réponse" value={settings ? ENGINE[settings.provider] : undefined} icon={Sparkles} tone="tile-success" />
+            <Stat label="Moteur de réponse" value={settings ? ENGINE[settings.provider] : undefined} icon={Sparkles} tone="tile-sage" />
           </div>
 
           {settings?.provider === "extractive" && (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { BookOpen, MessageCircleQuestion, Palette } from "lucide-react";
+import { BookOpen, MessageCircleQuestion, SunMoon } from "lucide-react";
 import AppearancePanel from "@/components/AppearancePanel";
 import AskView from "@/components/AskView";
 import DocumentsView from "@/components/DocumentsView";
@@ -72,7 +72,7 @@ export default function Home() {
             aria-label="Ouvrir les réglages d'apparence"
             onClick={() => setAppearanceOpen(true)}
           >
-            <Palette className="h-5 w-5" aria-hidden />
+            <SunMoon className="h-5 w-5" aria-hidden />
           </button>
         </div>
       </header>
