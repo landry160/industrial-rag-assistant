@@ -21,7 +21,7 @@ export default function Sheet({ open, onClose, title, children }) {
         aria-label="Fermer"
         tabIndex={-1}
         onClick={onClose}
-        className="absolute inset-0 cursor-default bg-slate-900/40 backdrop-blur-sm"
+        className="absolute inset-0 cursor-default bg-stone-900/40 backdrop-blur-sm"
       />
       <section
         role="dialog"

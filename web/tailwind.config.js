@@ -5,7 +5,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] },
-      colors: { slate: { 850: "#151e2e", 950: "#0a0f18" } },
+      colors: { stone: { 850: "#1f1a17", 950: "#100c0a" } },
       borderRadius: { "3xl": "24px", "4xl": "32px", "5xl": "48px" },
       keyframes: {
         float: { "0%, 100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-8px)" } },

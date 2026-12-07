@@ -124,7 +124,7 @@ export default function AskView({ settings, documents, loadError, refresh, threa
         autoComplete="off"
         enterKeyHint="send"
         placeholder="Posez votre question…"
-        className="min-h-[52px] min-w-0 flex-1 rounded-full bg-transparent px-5 text-base font-bold outline-none placeholder:font-medium placeholder:text-slate-500 dark:placeholder:text-slate-300"
+        className="min-h-[52px] min-w-0 flex-1 rounded-full bg-transparent px-5 text-base font-bold outline-none placeholder:font-medium placeholder:text-stone-500 dark:placeholder:text-stone-300"
       />
       <button type="submit" className="btn-primary shrink-0 !px-4 sm:!px-7" disabled={!canAsk} aria-label="Poser la question">
         {busy ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <ArrowUp className="h-5 w-5" aria-hidden />}
