@@ -1,0 +1,8 @@
+# Les outils de GitHub sont verrouillés par leur empreinte : Dependabot propose leurs nouvelles versions,
+# empreinte et commentaire compris (11 déc. 2026). Une fois par mois.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
